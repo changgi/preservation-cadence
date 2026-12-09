@@ -1,0 +1,17 @@
+{
+  "name": "preservation-cadence",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "보존목록에서 다음 정수점검·상태검사 연도를 계산해 이번 연도 계획과 서고별 묶음을 만든다 (정적 페이지, 전송 0)",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run --pool=forks",
+    "test:watch": "vitest",
+    "e2e": "python3 scripts/e2e_check.py",
+    "check": "python3 harness/check.py"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}

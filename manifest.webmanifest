@@ -1,0 +1,23 @@
+{
+  "name": "Cadence — 정수점검·상태검사 일정",
+  "short_name": "Cadence",
+  "description": "보존목록에서 다음 정수점검·상태검사 연도를 계산해 이번 연도 계획과 서고별 묶음을 만듭니다.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2e9",
+  "theme_color": "#22304d",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
