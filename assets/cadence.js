@@ -405,7 +405,7 @@ export function analyze(tableText, opts = {}) {
   for (const r of rows) {
     if (!r.cycleCheck) continue;
     const label = `${KIND_LABEL[r.kind].ko}${r.grade ? ` ${r.grade}등급` : ""}${r.long ? " · 장기주기" : ""}`;
-    if (!used.has(label)) used.set(label, { label, check: r.cycleCheck, state: r.cycleState, count: 0 });
+    if (!used.has(label)) used.set(label, { label, kind: r.kind, grade: r.grade, long: r.long, check: r.cycleCheck, state: r.cycleState, count: 0 });
     used.get(label).count += 1;
   }
   const checks = [...used.values()]
@@ -413,6 +413,11 @@ export function analyze(tableText, opts = {}) {
     .map((u) => ({
       key: u.label,
       label: u.label,
+      kind: u.kind,
+      grade: u.grade,
+      long: u.long,
+      check: u.check,
+      state: u.state,
       value: `정수 ${u.check}년 · 상태 ${u.state == null ? "—" : `${u.state}년`}`,
       status: u.state == null ? "warn" : "ok",
       count: u.count,

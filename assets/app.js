@@ -277,13 +277,18 @@ function renderChecks(r) {
   let ok = 0;
   for (const c of r.checks) {
     if (c.status === "ok") ok += 1;
+    const kindName = KIND_LABEL[c.kind] ? KIND_LABEL[c.kind][EN ? "en" : "ko"] : c.kind;
+    const label = `${kindName}${c.grade ? ` ${EN ? `grade ${c.grade}` : `${c.grade}등급`}` : ""}${c.long ? ` · ${EN ? "long cycle ×2" : "장기주기 ×2"}` : ""}`;
+    const value = EN
+      ? `stock ${c.check} yrs · condition ${c.state == null ? "—" : `${c.state} yrs`}`
+      : `정수 ${c.check}년 · 상태 ${c.state == null ? "—" : `${c.state}년`}`;
     const tr = document.createElement("tr");
     const th = document.createElement("th");
     th.scope = "row";
-    th.textContent = c.label;
+    th.textContent = label;
     const td = document.createElement("td");
     td.className = "mono";
-    td.textContent = c.value;
+    td.textContent = value;
     const st = document.createElement("td");
     const chip = document.createElement("span");
     chip.className = "vc-chip";
